@@ -7,8 +7,6 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-
-	"github.com/docker/docker/pkg/namesgenerator"
 )
 
 const grey = "\x1b[90m"
@@ -468,7 +466,7 @@ func prForBranch(branch string) (int, error) {
 const alnum = "abcdefghijklmnopqrstuvwxyz0123456789"
 
 func randomBranchSlug() (string, error) {
-	base := strings.ReplaceAll(namesgenerator.GetRandomName(0), "_", "-")
+	base := randomName()
 	b := make([]byte, 12)
 	if _, err := rand.Read(b); err != nil {
 		return "", err
